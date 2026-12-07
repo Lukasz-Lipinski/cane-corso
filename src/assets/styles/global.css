@@ -1,0 +1,13 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap');
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection { background: var(--color-accent); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-accent-hover); outline-offset: 3px; }
+section { scroll-margin-top: 72px; }
