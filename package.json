@@ -15,6 +15,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@sanity/client": "^8.18.0",
     "pinia": "^4.0.3",
     "simple-icons": "^16.40.0",
     "vue": "^3.5.42",

@@ -23,6 +23,13 @@ Szkielet strony zespołu przygotowany do dalszego rozwoju: sekcje wstępne, dysk
 
 ## Instalacja i uruchomienie
 
+Skopiuj `.env.example` do `.env` i uzupełnij konfigurację Sanity:
+
+```env
+VITE_SANITY_PROJECT_ID=rsg1wv14
+VITE_SANITY_DATASET=production
+```
+
 ```sh
 npm install
 npm run dev
@@ -46,9 +53,13 @@ src/
   components/layout/
   components/sections/
   composables/
+  config/
+  helpers/
   i18n/
   data/
+  models/
   types/
+  router/
   views/
   App.vue
   main.ts
@@ -63,9 +74,13 @@ public/
 - `components/layout` — nawigacja i stopka.
 - `components/sections` — sekcje strony One Page.
 - `composables` — język, modal, przewijanie i media queries.
+- `models` — modele danych używane przez komponenty, widoki, composables i serwisy.
+- `config` — konfiguracja oraz współdzielone stałe i gotowe obiekty, w tym formatery dat; umieszczaj tu ustawienia i obiekty bez logiki przekształcającej dane.
+- `helpers` — funkcje mapujące, przekształcające lub rzutujące dane dla komponentów, widoków, composables i serwisów; korzystają z konfiguracji z `config`, zamiast przechowywać ją lokalnie.
 - `i18n` — słownik i typy tłumaczeń.
 - `data` — przykładowe dane albumów, koncertów i social media.
 - `types` — modele TypeScript.
+- `router` — trasy aplikacji; błędy pobierania danych przekierowują do widoku `SIGNAL LOST`.
 - `views` — widoki aplikacji.
 
 ## Komponenty UI

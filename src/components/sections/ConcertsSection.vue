@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useLanguage } from '@/composables/useLanguage'
 import { concerts } from '@/data/concerts'
+import { formatDate } from '@/helpers/helpers'
 import BaseContainer from '@/components/ui/BaseContainer.vue'
 import BaseHeader from '@/components/ui/BaseHeader.vue'
 import BaseToggler from '@/components/ui/BaseToggler.vue'
@@ -8,7 +9,6 @@ import BaseLink from '@/components/ui/BaseLink.vue'
 import BaseParagraph from '@/components/ui/BaseParagraph.vue'
 
 const { language, t } = useLanguage()
-const formatDate = (date: string) => new Intl.DateTimeFormat(language.value, { day: '2-digit', month: 'short', year: 'numeric' }).format(new Date(`${date}T12:00:00`))
 </script>
 
 <template>

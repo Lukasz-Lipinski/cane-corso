@@ -13,7 +13,7 @@ const { scrollToSection } = useScroll()
     <div class="hero-section__backdrop" aria-hidden="true" />
     <BaseContainer class="hero-section__container">
       <div class="hero-section__content fade-up">
-        <p class="hero-section__eyebrow">Industrial Metal / 2026</p>
+        <p class="hero-section__eyebrow">Deathcore / 2026</p>
         <h1>{{ t.hero.name }}</h1>
         <p class="hero-section__tagline">{{ t.hero.tagline }}</p>
         <BaseButton size="lg" @click="scrollToSection('#about')">{{ t.hero.cta }}</BaseButton>
