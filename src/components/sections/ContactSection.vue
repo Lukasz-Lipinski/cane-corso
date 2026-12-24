@@ -10,7 +10,7 @@ const { t } = useLanguage()
 </script>
 
 <template>
-  <section id="contact" class="contact-section">
+  <section id="contact" class="contact-section scroll-reveal">
     <BaseContainer class="contact-section__container">
       <BaseHeader :title="t.contact.title" :subtitle="t.contact.subtitle" align="center" />
       <div class="contact-section__links">

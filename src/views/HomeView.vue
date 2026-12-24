@@ -10,10 +10,13 @@ import DiscographySection from '@/components/sections/DiscographySection.vue'
 import ConcertsSection from '@/components/sections/ConcertsSection.vue'
 import ContactSection from '@/components/sections/ContactSection.vue'
 import { useFetchAlbums } from '@/composables/useFetchAlbums'
+import { useScrollReveal } from '@/composables/useScrollReveal'
 
 const router = useRouter()
 const { loading, data, error } = useFetchAlbums()
 const albums = computed(() => data.value ?? [])
+
+useScrollReveal(loading)
 
 watch(
   error,
@@ -27,14 +30,18 @@ watch(
 </script>
 
 <template>
-  <LoadingSpinner :loading="loading" />
-  <TheNavbar />
-  <main>
-    <HeroSection />
-    <AboutSection />
-    <DiscographySection :albums="albums" />
-    <ConcertsSection />
-    <ContactSection />
-  </main>
-  <TheFooter />
+  <Transition name="loading-overlay">
+    <LoadingSpinner v-if="loading" :loading="true" />
+  </Transition>
+  <div :class="{ 'page-content--loaded': !loading }">
+    <TheNavbar />
+    <main>
+      <HeroSection />
+      <AboutSection />
+      <DiscographySection :albums="albums" />
+      <ConcertsSection />
+      <ContactSection />
+    </main>
+    <TheFooter />
+  </div>
 </template>

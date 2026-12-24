@@ -9,7 +9,7 @@ const { scrollToSection } = useScroll()
 </script>
 
 <template>
-  <section id="hero" class="hero-section">
+  <section id="hero" class="hero-section scroll-reveal">
     <div class="hero-section__backdrop" aria-hidden="true" />
     <BaseContainer class="hero-section__container">
       <div class="hero-section__content fade-up">

@@ -22,3 +22,22 @@ export const albumsQuery = `*[_type == "album"] {
     }
   }
 }`
+
+export const gigsQuery = `*[_type == "gig" && date >= now()] | order(date asc) {
+  _id,
+  date,
+  "city": select($lang == "en" => cityEn, cityPl),
+  "location": select($lang == "en" => locationEn, locationPl),
+  "country": select($lang == "en" => countryEn, countryPl),
+  "description": select($lang == "en" => descriptionEn, descriptionPl),
+  "ticketUrl": select($lang == "en" => ticketUrlEn, ticketUrlPl)
+}`
+
+export const newsQuery = `*[_type == "news"] | order(publishedAt desc) [0...10] {
+  _id,
+  publishedAt,
+  link,
+  "title": select($lang == "en" => titleEn, titlePl),
+  "description": select($lang == "en" => descriptionEn, descriptionPl),
+  "body": select($lang == "en" => bodyEn, bodyPl)
+}`

@@ -52,7 +52,7 @@ function isDisplayableAlbumLink(link: AlbumLink): link is Required<AlbumLink> {
 </script>
 
 <template>
-  <section id="discography" class="discography-section">
+  <section id="discography" class="discography-section scroll-reveal">
     <BaseContainer>
       <BaseHeader :title="t.discography.title" :subtitle="t.discography.subtitle" />
       <p v-if="albums.length === 0" class="discography-section__state" role="status">

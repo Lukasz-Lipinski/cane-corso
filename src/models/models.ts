@@ -24,6 +24,25 @@ export interface Album {
   body?: AlbumImage[]
 }
 
+export interface Gig {
+  _id: string
+  date: string
+  city: string
+  location: string
+  country: string
+  description: string
+  ticketUrl?: string
+}
+
+export interface News {
+  _id: string
+  publishedAt: string
+  link: string
+  title: string
+  description: string
+  body: unknown
+}
+
 export interface DisplayAlbumLink {
   url: string
   type: AlbumLinkType
@@ -45,8 +64,22 @@ export interface FetchAlbumsError {
   statusCode: string
 }
 
+export type FetchError = FetchAlbumsError
+
 export interface FetchAlbumsState {
   loading: ComputedRef<boolean>
   data: Ref<Album[] | null>
   error: Ref<FetchAlbumsError | null>
+}
+
+export interface FetchGigsState {
+  loading: ComputedRef<boolean>
+  data: Ref<Gig[] | null>
+  error: Ref<FetchError | null>
+}
+
+export interface FetchNewsState {
+  loading: ComputedRef<boolean>
+  data: Ref<News[] | null>
+  error: Ref<FetchError | null>
 }

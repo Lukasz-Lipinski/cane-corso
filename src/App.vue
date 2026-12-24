@@ -4,7 +4,6 @@ import '@/assets/styles/reset.css'
 import '@/assets/styles/global.css'
 import '@/assets/styles/typography.css'
 import '@/assets/styles/responsive.css'
-import '@/assets/styles/animations.css'
 import { RouterView } from 'vue-router'
 </script>
 

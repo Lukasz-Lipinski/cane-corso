@@ -17,7 +17,7 @@ const musicians = computed(() => t.value.about.members)
 </script>
 
 <template>
-  <section id="about" class="about-section">
+  <section id="about" class="about-section scroll-reveal">
     <BaseContainer>
       <BaseHeader :title="t.about.title" :subtitle="t.about.subtitle" />
       <div class="about-section__grid">

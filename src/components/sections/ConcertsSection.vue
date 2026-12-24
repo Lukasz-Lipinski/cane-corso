@@ -12,7 +12,7 @@ const { language, t } = useLanguage()
 </script>
 
 <template>
-  <section id="concerts" class="concerts-section">
+  <section id="concerts" class="concerts-section scroll-reveal">
     <BaseContainer>
       <BaseHeader :title="t.concerts.title" :subtitle="t.concerts.subtitle" />
       <p class="concerts-section__demo">{{ t.concerts.demoLabel }}</p>
