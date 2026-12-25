@@ -74,11 +74,11 @@ public/
 - `components/layout` — nawigacja i stopka.
 - `components/sections` — sekcje strony One Page.
 - `composables` — język, modal, przewijanie i media queries.
-- `models` — modele danych używane przez komponenty, widoki, composables i serwisy.
+- `models` — współdzielone modele i interfejsy TypeScript używane przez komponenty, widoki, composables i serwisy. Nowe interfejsy i modele dodawaj do `src/models/models.ts`, zamiast definiować je lokalnie w komponentach.
 - `config` — konfiguracja oraz współdzielone stałe i gotowe obiekty, w tym formatery dat; umieszczaj tu ustawienia i obiekty bez logiki przekształcającej dane.
 - `helpers` — funkcje mapujące, przekształcające lub rzutujące dane dla komponentów, widoków, composables i serwisów; korzystają z konfiguracji z `config`, zamiast przechowywać ją lokalnie.
 - `i18n` — słownik i typy tłumaczeń.
-- `data` — przykładowe dane albumów, koncertów i social media.
+- `data` — statyczne linki do mediów społecznościowych.
 - `types` — modele TypeScript.
 - `router` — trasy aplikacji; błędy pobierania danych przekierowują do widoku `SIGNAL LOST`.
 - `views` — widoki aplikacji.
@@ -99,9 +99,9 @@ public/
 - `TheNavbar` — sticky desktop/mobile navigation i przełącznik języka.
 - `TheFooter` — logo, prawa autorskie i social media.
 - `HeroSection` — główny baner, CTA i wskaźnik przewijania.
-- `AboutSection` — historia, zdjęcie i modal.
-- `DiscographySection` — albumy pobierane z `data/albums.ts`.
-- `ConcertsSection` — lista demonstracyjnych koncertów z togglerami.
+- `AboutSection` — historia, zdjęcie i skład pobierany z Sanity.
+- `DiscographySection` — albumy pobierane z Sanity.
+- `ConcertsSection` — nadchodzące koncerty pobierane z Sanity.
 - `ContactSection` — e-mail i social media.
 
 ## Composables
@@ -150,7 +150,7 @@ Layout jest Mobile First i korzysta z `100svh`, elastycznych gridów, safe-area-
 ```vue
 <BaseContent variant="bordered" padding="lg">
   <template #image>
-    <img src="/images/album-black-iron.svg" alt="Okładka albumu" loading="lazy" />
+    <img :src="coverUrl" alt="Okładka albumu" loading="lazy" />
   </template>
   Treść karty
   <template #footer>Stopka karty</template>
@@ -184,39 +184,9 @@ setLanguage('en')
 console.log(t.value.hero.cta)
 ```
 
-## Dodawanie albumu
+## Zarządzanie albumami i koncertami
 
-Dodaj obiekt do `src/data/albums.ts` zgodnie z interfejsem `Album`:
-
-```ts
-{
-  id: 'album-04',
-  title: 'Nowy album',
-  year: 2027,
-  cover: '/images/album-new.svg',
-  description: {
-    pl: 'Opis po polsku.',
-    en: 'Description in English.',
-  },
-  streamingLinks: { spotify: 'https://open.spotify.com/' },
-}
-```
-
-## Dodawanie koncertu
-
-Dodaj obiekt do `src/data/concerts.ts`; wszystkie informacje o lokalizacji są dwujęzyczne:
-
-```ts
-{
-  id: 'concert-03',
-  date: '2027-06-12',
-  city: { pl: 'Kraków', en: 'Krakow' },
-  venue: { pl: 'Sala', en: 'Venue' },
-  country: { pl: 'Polska', en: 'Poland' },
-  ticketUrl: 'https://example.com/tickets',
-  description: { pl: 'Opis.', en: 'Description.' },
-}
-```
+Albumy (`_type == "album"`), koncerty (`_type == "gig"`) i członkowie zespołu (`_type == "musician"`) są pobierani ze skonfigurowanego projektu Sanity. Dodawaj i aktualizuj je w CMS; aplikacja nie zawiera lokalnych danych zastępczych. Jeśli brak nadchodzących koncertów lub członków zespołu, odpowiednia sekcja pokazuje pusty stan.
 
 ## Tworzenie nowych komponentów
 
@@ -236,7 +206,7 @@ Twórz jeden plik Vue w PascalCase, używaj `<script setup lang="ts">`, typowany
 - [ ] Sprawdzono poziomy overflow i sticky navigation.
 - [ ] Przetestowano przełącznik języka i zapamiętanie wyboru.
 - [ ] Przetestowano modal, toggler i menu mobilne klawiaturą.
-- [ ] Zmieniono placeholdery demonstracyjne na prawdziwe dane zespołu.
+- [ ] Zweryfikowano, że CMS nie zawiera demonstracyjnych danych.
 - [ ] Dodano rzeczywiste obrazy i alt text.
 - [ ] Zaktualizowano meta title, description i Open Graph.
 - [ ] Uruchomiono `npm run type-check`.
@@ -245,4 +215,4 @@ Twórz jeden plik Vue w PascalCase, używaj `<script setup lang="ts">`, typowany
 
 ## Dalszy rozwój
 
-Integracja CMS, formularz kontaktowy, prawdziwa dyskografia, API koncertów, testy E2E, testy jednostkowe komponentów, PWA oraz routing stron.
+Formularz kontaktowy, testy E2E, testy jednostkowe komponentów, PWA oraz routing stron.

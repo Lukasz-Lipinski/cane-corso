@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 import { useModal } from '@/composables/useModal'
+import { useFetchMusicians } from '@/composables/useFetchMusicians'
 import BaseContainer from '@/components/ui/BaseContainer.vue'
 import BaseHeader from '@/components/ui/BaseHeader.vue'
 import BaseParagraph from '@/components/ui/BaseParagraph.vue'
@@ -10,10 +10,9 @@ import BaseModal from '@/components/ui/BaseModal.vue'
 import MusicianCard from '../ui/MusicianCard.vue'
 import bandLogo from '@/assets/images/band/czarne - transparent.png'
 
-const { t } = useLanguage()
+const { language, t } = useLanguage()
 const { isOpen, open } = useModal()
-
-const musicians = computed(() => t.value.about.members)
+const { data, error, loading } = useFetchMusicians()
 </script>
 
 <template>
@@ -33,13 +32,24 @@ const musicians = computed(() => t.value.about.members)
         </div>
         <div class="about-section__members">
           <h3 class="about-section__members-title">{{ t.about.lineupTitle }}</h3>
-          <div class="about-section__members-grid">
+          <p v-if="loading" class="about-section__members-state" role="status">
+            {{ t.about.membersLoadingMessage }}
+          </p>
+          <p v-else-if="error" class="about-section__members-state" role="alert">
+            {{ t.about.membersErrorMessage }} {{ error.message }}
+          </p>
+          <p v-else-if="data?.length === 0" class="about-section__members-state" role="status">
+            {{ t.about.membersEmptyMessage }}
+          </p>
+          <div v-else class="about-section__members-grid">
             <MusicianCard
-              v-for="(musician, index) in musicians"
-              :key="musician.name"
-              :number="String(index + 1).padStart(2, '0')"
-              :name="musician.name"
-              :role="musician.role"
+              v-for="musician in data"
+              :key="musician._id"
+              :musician="musician"
+              :language="language"
+              :unknown-name="t.about.unknownMusician"
+              :endorsement-label="t.about.endorsementLabel"
+              :no-endorsements-label="t.about.noEndorsementsLabel"
             />
           </div>
         </div>
@@ -127,6 +137,7 @@ const musicians = computed(() => t.value.about.members)
 
 .about-section__members { display: grid; gap: var(--space-lg); }
 .about-section__members-title { color: var(--color-muted); font-size: 1rem; letter-spacing: 0.12em; }
+.about-section__members-state { color: var(--color-muted); }
 .about-section__members-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));

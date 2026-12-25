@@ -1,5 +1,20 @@
 import type { ComputedRef, Ref } from 'vue'
 
+export interface MusicianEndorsement {
+  name?: string | null
+  iconUrl?: string | null
+}
+
+export interface Musician {
+  _id: string
+  name?: string | null
+  rolePl?: string | null
+  roleEn?: string | null
+  bioPl?: string | null
+  bioEn?: string | null
+  endorsements: MusicianEndorsement[]
+}
+
 export type AlbumLinkType = 'youtube' | 'spotify' | 'apple-music' | 'instagram'
 
 export interface AlbumLink {
@@ -75,6 +90,12 @@ export interface FetchAlbumsState {
 export interface FetchGigsState {
   loading: ComputedRef<boolean>
   data: Ref<Gig[] | null>
+  error: Ref<FetchError | null>
+}
+
+export interface FetchMusiciansState {
+  loading: ComputedRef<boolean>
+  data: Ref<Musician[] | null>
   error: Ref<FetchError | null>
 }
 

@@ -33,6 +33,16 @@ export const gigsQuery = `*[_type == "gig" && date >= now()] | order(date asc) {
   "ticketUrl": select($lang == "en" => ticketUrlEn, ticketUrlPl)
 }`
 
+export const musiciansQuery = `*[_type == "musician"]{
+  _id,
+  name,
+  rolePl,
+  roleEn,
+  bioPl,
+  bioEn,
+  "endorsements": coalesce(endorsements[]{name, "iconUrl": icon.asset->url}, [])
+}`
+
 export const newsQuery = `*[_type == "news"] | order(publishedAt desc) [0...10] {
   _id,
   publishedAt,

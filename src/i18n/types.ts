@@ -10,9 +10,14 @@ export interface TranslationSchema {
     modalTitle: string
     modalText: string
     lineupTitle: string
-    members: { name: string; role: string }[]
+    endorsementLabel: string
+    noEndorsementsLabel: string
+    unknownMusician: string
+    membersLoadingMessage: string
+    membersEmptyMessage: string
+    membersErrorMessage: string
   }
-  discography: { title: string; subtitle: string; demoLabel: string; listen: string; emptyMessage: string }
+  discography: { title: string; subtitle: string; listen: string; emptyMessage: string }
   errorPage: {
     systemAlert: string
     errorCode: string
@@ -27,7 +32,15 @@ export interface TranslationSchema {
     homepage: string
     footer: string
   }
-  concerts: { title: string; subtitle: string; demoLabel: string; details: string; tickets: string }
+  concerts: {
+    title: string
+    subtitle: string
+    loadingMessage: string
+    emptyMessage: string
+    errorMessage: string
+    details: string
+    tickets: string
+  }
   contact: { title: string; subtitle: string; emailLabel: string; socialLabel: string }
   footer: { rights: string; backToTop: string }
   common: { close: string; openMenu: string; closeMenu: string }

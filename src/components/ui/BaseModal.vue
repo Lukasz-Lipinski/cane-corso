@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, watch } from 'vue'
 
-const props = defineProps<{ modelValue: boolean; title: string }>()
+const props = defineProps<{ modelValue: boolean; title: string; subtitle?: string }>()
 const emit = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 const panel = ref<HTMLElement>()
 let opener: HTMLElement | null = null
@@ -39,7 +39,13 @@ onUnmounted(() => { document.body.style.overflow = ''; window.removeEventListene
     <Transition name="modal">
       <div v-if="modelValue" class="base-modal" role="presentation" @mousedown.self="close">
         <section ref="panel" class="base-modal__panel" role="dialog" aria-modal="true" :aria-label="title">
-          <header class="base-modal__header"><h2>{{ title }}</h2><button type="button" class="base-modal__close" :aria-label="$attrs['aria-close-label'] as string || 'Close'" @click="close">×</button></header>
+          <header class="base-modal__header">
+            <div class="base-modal__heading">
+              <h2>{{ title }}</h2>
+              <p v-if="subtitle" class="base-modal__subtitle">{{ subtitle }}</p>
+            </div>
+            <button type="button" class="base-modal__close" :aria-label="$attrs['aria-close-label'] as string || 'Close'" @click="close">×</button>
+          </header>
           <div class="base-modal__body"><slot /></div>
           <footer v-if="$slots.footer" class="base-modal__footer"><slot name="footer" /></footer>
         </section>
@@ -54,6 +60,8 @@ onUnmounted(() => { document.body.style.overflow = ''; window.removeEventListene
 .base-modal__header, .base-modal__footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg); }
 .base-modal__header { border-bottom: 1px solid var(--color-border); }
 .base-modal__header h2 { font-size: clamp(1.5rem, 5vw, 2.25rem); }
+.base-modal__heading { display: grid; gap: var(--space-xs); }
+.base-modal__subtitle { color: var(--color-muted); font-size: 0.75rem; }
 .base-modal__close { width: 44px; height: 44px; border: 1px solid var(--color-border); background: transparent; color: var(--color-text); cursor: pointer; }
 .base-modal__body { padding: var(--space-lg); }
 .modal-enter-active, .modal-leave-active { transition: opacity var(--transition); }
